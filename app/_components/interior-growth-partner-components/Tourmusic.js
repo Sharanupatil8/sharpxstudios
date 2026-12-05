@@ -69,6 +69,9 @@ const STEPS = [
 
 const SECONDS_PER_STEP = 8;
 
+// Keeps any number inside [0, 1]. HTMLMediaElement.volume throws outside it.
+const clamp01 = (v) => Math.min(1, Math.max(0, Number.isFinite(v) ? v : 0));
+
 /* ------------------------------------------------------------------ music
  * "Evening": calm piano + violin, generated live in the browser.
  *  - D major, ~63 BPM: D → Bm → G → A (I–vi–IV–V), 4 beats per chord
@@ -345,18 +348,23 @@ function createFilePlayer(src) {
   a.volume = 0;
   let raf;
   let wanted = false;
+
   const fade = (to, done) => {
     cancelAnimationFrame(raf);
-    const from = a.volume;
+    const target = clamp01(to);
+    const from = clamp01(a.volume);
     const t0 = performance.now();
     const step = (now) => {
-      const p = Math.min((now - t0) / 1500, 1);
-      a.volume = from + (to - from) * p;
+      // rAF timestamps can be slightly earlier than a performance.now()
+      // taken in the same frame, so (now - t0) may be negative. Clamp it.
+      const p = clamp01((now - t0) / 1500);
+      a.volume = clamp01(from + (target - from) * p);
       if (p < 1) raf = requestAnimationFrame(step);
       else if (done) done();
     };
     raf = requestAnimationFrame(step);
   };
+
   return {
     play(vol) {
       wanted = true;
@@ -393,12 +401,15 @@ const pad2 = (n) => String(n).padStart(2, "0");
 export default function Tourmusic({
   brandColor = "#4338ca", // indigo-700 (matches InteriorHero CTA)
   musicSrc,
-  volume = 0.6, // 0–1; still soft background level
+  volume: volumeProp = 0.6, // 0–1; still soft background level
   autoPlay = true,
   whatsappNumber, // e.g. "919876543210" (country code, no + or spaces)
   whatsappMessage = "Hi SharpXstudios, I'd like to grow my interior design business.",
   steps = STEPS,
 }) {
+  // Never let a bad prop value reach the audio players.
+  const volume = clamp01(Number(volumeProp));
+
   /* ---- music ---- */
   const [playing, setPlaying] = useState(false);
   const playerRef = useRef(null);

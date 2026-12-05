@@ -257,11 +257,14 @@ function InteriorHero() {
             ref={descRef}
             className="mt-6 mb-4 text-center text-lg text-gray-700 dark:text-gray-400 md:mt-8 md:text-start"
           >
-            <strong>SharpXStudios Interior Growth Partners in Bangalore</strong>
-            , helps interior designers and architects grow with stunning
-            portfolio websites, better Google visibility, and AI-powered
-            automation that captures enquiries, qualifies leads, and books site
-            visits effortlessly.
+            <strong>
+              SharpXstudios helps interior designers and architects in Bangalore
+            </strong>
+            , grow their businesses through high-converting portfolio websites,
+            SEO, Google Ads, social media marketing and AI-powered automation.
+            From capturing and qualifying enquiries to automated WhatsApp
+            follow-ups and site visit bookings, we help turn online interest
+            into real business opportunities.
             {/* <span className="mt-3 block">
               Add AI automation that replies to every enquiry instantly,
               qualifies leads and books site visits, so you convert faster and
@@ -279,7 +282,7 @@ function InteriorHero() {
               href="#contact"
               className="block whitespace-nowrap rounded-md border border-indigo-700 bg-indigo-700 px-4 py-3 text-lg font-bold text-white transition hover:bg-indigo-800"
             >
-              Get a Free Growth Audit{" "}
+              Get a Free Growth Audit
               <HiArrowUpRight className="inline-block text-lg" />
             </a>
 

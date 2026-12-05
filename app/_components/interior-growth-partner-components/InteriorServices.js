@@ -679,15 +679,15 @@ export function InteriorServices() {
         <div data-reveal>
           <Eyebrow>One team, every channel</Eyebrow>
           <h2 className="max-w-4xl text-5xl font-black leading-[48px] tracking-tighter text-gray-900 dark:text-white md:text-6xl md:leading-[68px] xl:text-7xl xl:leading-[80px]">
-            More than a website. A system that{" "}
+            More than Marketing. A complete
             <span className="bg-gradient-to-r from-indigo-500 to-indigo-700 bg-clip-text italic text-transparent dark:from-indigo-300 dark:to-indigo-500">
-              brings clients.
+              growth system for interior studios.
             </span>
           </h2>
           <p className="mb-14 mt-6 max-w-2xl text-lg text-gray-700 dark:text-gray-400">
-            A beautiful site nobody finds, or nobody answers, doesn&apos;t win
-            projects. Start with the website and search, and add automation, ads
-            and content as you grow. We build and run every step.
+            From getting discovered to winning client trust and automating
+            follow-ups, everything your studio needs to turn online attention
+            into business growth.
           </p>
         </div>
 

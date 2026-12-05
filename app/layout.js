@@ -2,6 +2,9 @@ import { Plus_Jakarta_Sans, DM_Sans } from "next/font/google";
 import "./globals.css";
 import AnimatedCursor from "react-animated-cursor";
 
+import InteriorNavbar from "@/app/_components/interior-growth-partner-components/InteriorNav";
+import Tourmusic from "@/app/_components/interior-growth-partner-components/Tourmusic";
+
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
@@ -12,23 +15,124 @@ const dmSans = DM_Sans({
 
 const siteUrl = "https://www.sharpxstudios.com";
 
+export const metadata = {
+  metadataBase: new URL(siteUrl),
+
+  title: {
+    default:
+      "Digital Marketing for Interior Designers in Bangalore | SharpXstudios",
+    template: "%s | SharpXstudios",
+  },
+
+  description:
+    "SharpXstudios helps interior designers and architects in Bangalore grow through portfolio websites, SEO, Google Ads, social media marketing and AI-powered lead generation and WhatsApp automation.",
+
+  applicationName: "SharpXstudios",
+  category: "Digital Marketing",
+
+  keywords: [
+    "digital marketing for interior designers",
+    "digital marketing for interior designers in Bangalore",
+    "interior design marketing agency Bangalore",
+    "marketing agency for interior designers",
+    "digital marketing for architects",
+    "digital marketing for architects in Bangalore",
+    "marketing agency for architects",
+    "interior design business growth",
+    "website design for interior designers",
+    "portfolio website for interior designers",
+    "website development for architects",
+    "SEO for interior designers",
+    "local SEO for interior designers",
+    "Google Maps SEO for interior designers",
+    "Google Business Profile optimisation",
+    "Google Ads for interior designers",
+    "Meta Ads for interior designers",
+    "social media marketing for interior designers",
+    "Instagram marketing for interior designers",
+    "lead generation for interior designers",
+    "AI automation for interior designers",
+    "AI lead generation for interior designers",
+    "WhatsApp automation for interior designers",
+    "AI chatbot for interior design business",
+    "automated lead follow up for interior designers",
+    "interior design marketing services",
+  ],
+
+  authors: [
+    {
+      name: "SharpXstudios",
+    },
+  ],
+
+  creator: "SharpXstudios",
+  publisher: "SharpXstudios",
+
+  alternates: {
+    canonical: "/",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: "SharpXstudios",
+
+    title:
+      "Digital Marketing for Interior Designers in Bangalore | SharpXstudios",
+
+    description:
+      "Helping interior designers and architects attract better projects through website design, SEO, Google Ads, social media and AI-powered lead automation.",
+
+    images: [
+      {
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "SharpXstudios - Digital Growth Partners for Interior Designers and Architects",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title: "Digital Marketing for Interior Designers | SharpXstudios",
+
+    description:
+      "Website design, SEO, Google Ads, social media marketing and AI-powered lead generation for interior designers and architects in Bangalore.",
+
+    images: ["/assets/og-image.jpg"],
+  },
+
+  icons: {
+    icon: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+  },
+};
+
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    /*
-    |--------------------------------------------------------------------------
-    | Core Organization Entity
-    |--------------------------------------------------------------------------
-    | Note: "founder" removed intentionally to keep the owner's personal name
-    | out of page source / Rich Results — flagged as a privacy concern earlier.
-    | Re-add only if you're fine with your name being publicly discoverable.
-    */
     {
-      "@type": ["Organization", "LocalBusiness"],
+      "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: "SharpXstudios",
-      legalName: "SharpXstudios",
       url: siteUrl,
+      description:
+        "SharpXstudios is a digital growth agency helping interior designers and architects grow through website development, digital marketing, SEO and AI-powered lead automation.",
       logo: {
         "@type": "ImageObject",
         "@id": `${siteUrl}/#logo`,
@@ -36,200 +140,136 @@ const schema = {
         contentUrl: `${siteUrl}/logo.png`,
         caption: "SharpXstudios Logo",
       },
-      image: {
-        "@id": `${siteUrl}/#logo`,
-      },
-      foundingDate: "2026",
-      slogan: "Built to perform, not just look good.",
-      // Description now matches what the homepage actually says (small/local
-      // businesses, not "modern enterprises") to avoid schema/content mismatch.
-      description:
-        "SharpXstudios is an in-house web development and AI automation studio based in Bangalore, building websites, AI automation systems, and AEO/GEO-ready growth for small and local businesses.",
-      address: {
-        "@type": "PostalAddress",
-        // TODO: replace with a real, specific address (e.g. a coworking/virtual
-        // office in RR Nagar) if you want stronger local-pack ranking. Leaving
-        // this at city-level only is the safer default for now given the
-        // privacy concern you raised.
-        addressLocality: "Bangalore",
-        addressRegion: "Karnataka",
-        addressCountry: "IN",
-      },
-      foundingLocation: {
-        "@type": "Place",
-        name: "Bangalore",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Bangalore",
-          addressRegion: "Karnataka",
-          addressCountry: "IN",
-        },
-      },
-      areaServed: [
-        { "@type": "City", name: "Bangalore" },
-        { "@type": "AdministrativeArea", name: "Rajarajeshwari Nagar (RR Nagar)" },
-        { "@type": "Place", name: "West Bangalore" },
-        { "@type": "Country", name: "India" },
-      ],
       sameAs: [
         "https://www.instagram.com/sharpxstudios",
         "https://www.linkedin.com/company/sharpxstudios",
       ],
       knowsAbout: [
-        "Web Development",
-        "Next.js",
-        "React",
+        "Digital Marketing for Interior Designers",
+        "Architecture Marketing",
+        "Interior Design Website Development",
+        "Portfolio Website Design",
+        "SEO for Interior Designers",
+        "Local SEO",
+        "Google Business Profile Optimisation",
+        "Google Maps Marketing",
+        "Google Ads Management",
+        "Meta Advertising",
+        "Instagram Marketing",
+        "Interior Design Lead Generation",
         "AI Automation",
-        "Artificial Intelligence Agents",
-        "UI/UX Design",
-        "Digital Marketing",
-        "Search Engine Optimization (SEO)",
-        "Answer Engine Optimization (AEO)",
-        "Generative Engine Optimization (GEO)",
+        "AI Lead Qualification",
+        "WhatsApp Automation",
+        "Automated Lead Follow-up",
+        "Appointment Booking Automation",
       ],
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: "+91-8050923077",
-        contactType: "customer service",
-        areaServed: "IN",
-        availableLanguage: ["English", "Kannada", "Hindi"],
+    },
+
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteUrl}/#business`,
+      name: "SharpXstudios",
+      url: siteUrl,
+      description:
+        "Digital marketing and AI automation services for interior designers and architects in Bangalore. Services include website design, SEO, Google Ads, social media marketing, AI lead capture, lead qualification and WhatsApp automation.",
+      telephone: "+91-8050923077",
+      image: `${siteUrl}/assets/og-image.jpg`,
+
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bangalore",
+        addressRegion: "Karnataka",
+        addressCountry: "IN",
       },
-      // Reflects your actual published pricing tiers (Starter/Business/Custom).
+
+      areaServed: [
+        {
+          "@type": "City",
+          name: "Bangalore",
+        },
+        {
+          "@type": "State",
+          name: "Karnataka",
+        },
+        {
+          "@type": "Country",
+          name: "India",
+        },
+      ],
+
+      parentOrganization: {
+        "@id": `${siteUrl}/#organization`,
+      },
+
       priceRange: "₹19,999 – ₹39,999+",
-      // Built from your real, visible testimonials (5 reviews, avg ~4.84).
-      // Update the values here whenever you add/remove real client reviews —
-      // never leave this out of sync with what's shown on the page.
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.8",
-        reviewCount: "5",
-        bestRating: "5",
-        worstRating: "1",
-      },
-      review: [
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Mithun" },
-          reviewRating: { "@type": "Rating", ratingValue: "4.8", bestRating: "5" },
-          reviewBody:
-            "The team understood what we were trying to achieve and turned it into a website that feels professional, modern, and true to our brand. Communication was smooth throughout the project.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Vivek" },
-          reviewRating: { "@type": "Rating", ratingValue: "5.0", bestRating: "5" },
-          reviewBody:
-            "We wanted a stronger online presence without losing the personality of our restaurant. The team made the process simple and delivered a website that represents our brand beautifully.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Sakshi Singh" },
-          reviewRating: { "@type": "Rating", ratingValue: "4.9", bestRating: "5" },
-          reviewBody:
-            "From the initial discussions to the final launch, the team was responsive and thoughtful. They took the time to understand our requirements and delivered a polished digital experience.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Neha Patel" },
-          reviewRating: { "@type": "Rating", ratingValue: "4.8", bestRating: "5" },
-          reviewBody:
-            "What stood out was their ability to combine design with usability. The final product looks great, but more importantly, it is easy for our customers to navigate and interact with.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Ravi Nair" },
-          reviewRating: { "@type": "Rating", ratingValue: "4.7", bestRating: "5" },
-          reviewBody:
-            "The team brought a clear process to the project and was open to feedback at every stage. The result was a clean, professional website that gives our business a much stronger digital presence.",
-        },
-      ],
+
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Core Digital Engineering Services",
+        name: "Digital Growth Services for Interior Designers and Architects",
+
         itemListElement: [
           {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              "@id": `${siteUrl}/#web-development`,
-              name: "Web Development Services",
-              serviceType: "Web Development",
-              description:
-                "Custom Next.js and React web applications engineered for speed, performance, and search visibility.",
-            },
+            "@type": "OfferCatalog",
+            name: "Website Design and Development",
           },
           {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              "@id": `${siteUrl}/#ai-automation`,
-              name: "AI Automation & Workflow Solutions",
-              serviceType: "AI Automation",
-              description:
-                "Business process automation using autonomous AI agents, workflow integration, and customized machine learning tools.",
-            },
+            "@type": "OfferCatalog",
+            name: "SEO and Local SEO",
           },
           {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              "@id": `${siteUrl}/#seo-geo`,
-              name: "SEO, AEO & GEO Services",
-              serviceType: "Generative Engine Optimization",
-              description:
-                "Advanced optimization strategies targeting traditional search engines and AI generative engines like ChatGPT and Perplexity.",
-            },
+            "@type": "OfferCatalog",
+            name: "Google Business Profile Optimisation",
           },
           {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              "@id": `${siteUrl}/#ui-ux`,
-              name: "UI/UX Product Design",
-              serviceType: "UI/UX Design",
-              description:
-                "User experience architectures and dynamic UI systems engineered for user engagement and accessibility.",
-            },
+            "@type": "OfferCatalog",
+            name: "Google Ads and Meta Ads",
+          },
+          {
+            "@type": "OfferCatalog",
+            name: "Social Media Marketing",
+          },
+          {
+            "@type": "OfferCatalog",
+            name: "AI Lead Generation and Automation",
+          },
+          {
+            "@type": "OfferCatalog",
+            name: "WhatsApp Automation and Lead Follow-up",
           },
         ],
       },
+
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+91-8050923077",
+        contactType: "sales",
+        areaServed: "IN",
+        availableLanguage: ["English", "Kannada", "Hindi"],
+      },
     },
 
-    /*
-    |--------------------------------------------------------------------------
-    | WebSite Entity
-    |--------------------------------------------------------------------------
-    */
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: "SharpXstudios",
       description:
-        "SharpXstudios is a web development and AI automation agency serving clients in Bangalore and globally.",
+        "Digital growth, website development, marketing and AI automation for interior designers and architects.",
       publisher: {
         "@id": `${siteUrl}/#organization`,
       },
       inLanguage: "en-IN",
     },
 
-    /*
-    |--------------------------------------------------------------------------
-    | Primary WebPage Entity
-    |--------------------------------------------------------------------------
-    | headline/description rewritten to match the actual homepage copy
-    | ("We help businesses grow in the digital world" — small/local business
-    | audience) instead of the previous "modern enterprises" framing, which
-    | didn't match anything visible on the page.
-    */
     {
       "@type": "WebPage",
       "@id": `${siteUrl}/#webpage`,
       url: siteUrl,
-      name: "Web Development & AI Automation Agency in RR Nagar Bangalore | SharpXstudios",
-      headline: "We help businesses grow in the digital world.",
+      name: "Digital Marketing for Interior Designers in Bangalore | SharpXstudios",
+      headline:
+        "Digital Growth Partners for Interior Designers and Architects in Bangalore",
       description:
-        "SharpXstudios builds high-performance websites, AI automation systems, and AEO/GEO-ready growth strategies for small and local businesses in Bangalore.",
+        "SharpXstudios helps interior designers and architects get discovered online, attract qualified enquiries and convert more leads through digital marketing and AI-powered automation.",
       isPartOf: {
         "@id": `${siteUrl}/#website`,
       },
@@ -244,102 +284,18 @@ const schema = {
   ],
 };
 
-export const metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default:
-      "Web Development & AI Automation Agency in RR Nagar Bangalore | SharpXstudios",
-    template: "%s | SharpXstudios",
-  },
-  description:
-    "SharpXstudios is a web development and AI automation agency in RR Nagar, Bangalore. We build high-performance websites, AI automation systems, SEO and digital marketing solutions for businesses.",
-  keywords: [
-    "SharpXstudios",
-    "web development agency in RR Nagar",
-    "web development agency in RR Nagar Bangalore",
-    "web development company in RR Nagar",
-    "web development company in RR Nagar Bangalore",
-    "website development agency in RR Nagar",
-    "website design agency in RR Nagar",
-    "custom website development RR Nagar",
-    "Next.js development RR Nagar",
-    "React development RR Nagar",
-    "AI agency in RR Nagar",
-    "AI automation agency in Bangalore",
-    "AI agents for business Bangalore",
-    "digital marketing agency in RR Nagar",
-    "SEO agency in RR Nagar",
-    "UI UX design agency Bangalore",
-    "AEO agency Bangalore",
-    "GEO agency Bangalore",
-  ],
-  // Author changed from a personal name to the business name to avoid
-  // publicly exposing the owner's identity in page metadata.
-  authors: [
-    {
-      name: "SharpXstudios",
-    },
-  ],
-  creator: "SharpXstudios",
-  publisher: "SharpXstudios",
-  alternates: {
-    canonical: "/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
-  openGraph: {
-    type: "website",
-    url: siteUrl,
-    siteName: "SharpXstudios",
-    title:
-      "Web Development & AI Automation Agency in RR Nagar Bangalore | SharpXstudios",
-    description:
-      "Web development, AI automation, SEO and digital marketing services for businesses in RR Nagar and across Bangalore.",
-    images: [
-      {
-        url: "/assets/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "SharpXstudios - Web Development & AI Automation Agency",
-      },
-    ],
-    locale: "en_IN",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Web Development & AI Automation Agency in RR Nagar Bangalore | SharpXstudios",
-    description:
-      "Web development, AI automation, SEO and digital marketing services for businesses in RR Nagar and Bangalore.",
-    images: ["/assets/og-image.jpg"],
-  },
-  icons: {
-    icon: "/favicon.png",
-    apple: "/apple-touch-icon.png",
-  },
-  themeColor: "#0a0a0a",
-};
-
 export default function RootLayout({ children }) {
   return (
-    <html className="scroll-smooth" lang="en" suppressHydrationWarning>
+    <html className="scroll-smooth" lang="en-IN" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema),
+            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
           }}
         />
       </head>
+
       <body
         className={`${jakarta.className} ${dmSans.className} overflow-x-hidden bg-gray-50`}
       >
@@ -367,7 +323,15 @@ export default function RootLayout({ children }) {
             ".link",
           ]}
         />
+
+        <InteriorNavbar />
+
         {children}
+
+        <Tourmusic
+          musicSrc="/calm-piano-violin.mp3"
+          whatsappNumber="+918050923077"
+        />
       </body>
     </html>
   );
