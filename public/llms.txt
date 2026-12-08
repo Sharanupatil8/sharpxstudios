@@ -1,46 +1,44 @@
 # SharpXstudios
 
-> SharpXstudios is a web development and AI automation agency based in Bangalore, India, serving businesses in RR Nagar, Rajarajeshwari Nagar, across Bangalore, and worldwide.
+> SharpXstudios is a Bangalore digital marketing agency for interior designers and architects, based in RR Nagar. It builds portfolio websites and runs local SEO, Google Business Profile optimisation, Google and Meta ads, content and AI WhatsApp lead automation.
 
-## Website
-https://www.sharpxstudios.com/
+SharpXstudios works with interior design studios, architects and architecture and construction firms. It focuses on three moments in how clients choose a studio: getting found on Google and Maps, standing out with a portfolio that shows similar projects, and replying fast enough on WhatsApp to book the site visit. Studios outside Bangalore can work with SharpXstudios remotely.
 
 ## Services
 
-- Web Development
-- Next.js Development
-- React Development
-- Ecommerce Development
-- AI Automation
-- AI Agents
-- Business Workflow Automation
-- SEO
-- Digital Marketing
-- UI/UX Design
-- Graphic Design
-- AEO/GEO
+- Portfolio website design for interior designers and architects (Next.js, mobile-first, project pages with before/afters)
+- Local SEO and Google Business Profile optimisation ("interior designers near me")
+- Google Ads and Meta (Facebook and Instagram) ads, measured by cost per enquiry and per site visit
+- AI WhatsApp lead automation: instant replies, lead qualification by budget, project type and timeline, follow-ups until a site visit is booked
+- Content, reels and brand design made from a studio's real projects
+- Monthly SEO, speed and enquiry reports
+- AEO / GEO: structuring sites so AI assistants can find and cite them
 
-## Location
+## Pricing (INR, excluding 18% GST)
 
-SharpXstudios is based in Bangalore, Karnataka, India, and serves businesses in RR Nagar, Rajarajeshwari Nagar, and across Bangalore.
+- Starter: ₹25,000 one-time. 6-page website, Google Business Profile, basic SEO, WhatsApp button and enquiry form.
+- Launch: ₹50,000 one-time. Everything in Starter plus 10–12 pages with project galleries, area and service pages, WhatsApp auto-replies and a Google review system.
+- Growth: ₹50,000 setup + ₹20,000 per month (3-month minimum). Everything in Launch plus managed Meta ads, monthly SEO updates, WhatsApp improvements and a monthly report. Ad spend and WhatsApp fees are paid directly to Meta.
 
-## Web Development
+Clients own their website code and logins.
 
-SharpXstudios builds modern, responsive websites and web applications using technologies including React and Next.js.
+## Clients
 
-## AI Automation
+- G Cube Studios (interior design studio): https://gcubestudio.com/
+- G Cube Infra (architecture and construction firm): https://gcubeinfra.com/
 
-SharpXstudios develops AI-powered automation systems, AI agents, and workflow automations to help businesses reduce repetitive tasks and improve operations.
+## How to start
 
-## Service Area
+A free growth audit reviews a studio's website, Google Maps listing, Instagram, ads and local competitors, and returns scores, the top 5 fixes in order of impact, and a 30-day plan.
 
-Bangalore, Karnataka, India
-RR Nagar
-Rajarajeshwari Nagar
-Worldwide / Remote
+## Location and service area
+
+- Based in RR Nagar (Rajarajeshwari Nagar), Bangalore, Karnataka, India
+- Serves interior designers and architects across Bangalore, and remotely across India
 
 ## Contact
 
-Website: https://www.sharpxstudios.com/
-Instagram: https://www.instagram.com/sharpxstudios
-LinkedIn: https://www.linkedin.com/company/sharpxstudios
+- Website: https://www.sharpxstudios.com/
+- WhatsApp: +91 80509 23077
+- Instagram: https://www.instagram.com/sharpxstudios
+- LinkedIn: https://www.linkedin.com/company/sharpxstudios

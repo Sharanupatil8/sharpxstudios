@@ -14,7 +14,7 @@ import { HiArrowUpRight, HiStar } from "react-icons/hi2";
    While they are dummy, SHOW_SAMPLE_NOTE prints a small "sample figures" line.
    Set it to false once the numbers are real. */
 
-const SHOW_SAMPLE_NOTE = true;
+const SHOW_SAMPLE_NOTE = false;
 
 const WA = "918050923077";
 const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;

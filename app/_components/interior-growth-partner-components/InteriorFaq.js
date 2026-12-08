@@ -48,7 +48,7 @@ const faqs = [
   {
     c: "Getting started",
     q: "Which plan is right for my studio?",
-    a: "A solo designer or new studio that needs a credible portfolio online should start with Website. An established studio that wants enquiries from Google should choose Website + SEO. If you'd like us to run your marketing every month, that's Growth Partner. The free audit tells you which one fits.",
+    a: "A solo designer or new studio that needs a credible portfolio online should start with Starter. An established studio that wants to look established and reply to enquiries instantly should choose Launch. If you want a steady flow of enquiries with ads and SEO run every month, that's Growth. The free audit tells you which one fits.",
   },
   {
     c: "Getting started",
@@ -69,23 +69,23 @@ const faqs = [
   /* ---------- Pricing ---------- */
   {
     c: "Pricing",
-    q: "How much does a website for an interior designer cost?",
-    a: "Our Website plan is ₹49,999 (up to 6 pages) and Website + SEO is ₹89,999 (up to 12 pages with area and service SEO pages), both one-time and exclusive of GST. The price is fixed and agreed in writing before work starts.",
+    q: "How much does a website for an interior designer cost in Bangalore?",
+    a: "Our Starter plan is ₹25,000 for a 6-page website with your Google Business Profile, basic SEO, a WhatsApp button and an enquiry form. Launch is ₹50,000 for 10–12 pages with project galleries, area and service pages, WhatsApp auto-replies and a Google review system. Both are one-time, exclusive of GST, and the price is agreed in writing before work starts.",
   },
   {
     c: "Pricing",
-    q: "What's included in the Growth Partner monthly fee?",
-    a: "Local SEO with Google profile and review management, one ad channel (Meta or Google) managed for you, 12 posts and 4 reels a month, AI WhatsApp follow-up (setup included), and a monthly report with a strategy call. It starts at ₹35,000 a month, with a 3-month minimum so the work has time to show results.",
+    q: "What's included in the Growth plan?",
+    a: "Growth is ₹50,000 to set up plus ₹20,000 a month. It includes everything in Launch, plus every month: Meta ads managed for you, SEO updates, improvements to your WhatsApp replies and a simple monthly report. There is a 3-month minimum so the work has time to show results, then you can cancel any time.",
   },
   {
     c: "Pricing",
     q: "Is GST included in the prices?",
-    a: "No. All prices on this page are exclusive of GST.",
+    a: "No. All prices on this page are exclusive of 18% GST.",
   },
   {
     c: "Pricing",
     q: "Is ad spend included in the price?",
-    a: "No. Ad budgets are paid directly to Meta and Google so they stay in your control. Our fee covers the work, and Growth Partner scope is agreed in writing.",
+    a: "No. Ad budgets and WhatsApp fees are paid directly to Meta so they stay in your control. Ad budgets usually start around ₹20,000 a month. Our fee covers the work, and the Growth scope is agreed in writing.",
   },
   {
     c: "Pricing",
@@ -102,12 +102,12 @@ const faqs = [
   {
     c: "Website",
     q: "How long does a website take?",
-    a: "About 2 weeks for the Website plan and 3–4 weeks for Website + SEO, depending on how quickly you share project photos and content.",
+    a: "About 2 weeks for Starter and 3–4 weeks for Launch, depending on how quickly you share project photos and content.",
   },
   {
     c: "Website",
     q: "Do I own the website and code?",
-    a: "Yes. Pricing is fixed and agreed in writing before work starts, and source code is yours on delivery.",
+    a: "Yes. You own your website, source code and logins on delivery. Pricing is fixed and agreed in writing before work starts.",
   },
   {
     c: "Website",
@@ -127,7 +127,7 @@ const faqs = [
   {
     c: "Website",
     q: "Can I add new projects myself later?",
-    a: "On Website + SEO, yes: it includes a case-study CMS, so you can add projects without a developer. On the Website plan, we can make updates for you under Care & hosting.",
+    a: "On Launch and Growth, yes: they include a case-study CMS, so you can add projects without a developer. On Starter, we can make updates for you under Care & hosting.",
   },
 
   /* ---------- SEO & AI search ---------- */
@@ -145,6 +145,11 @@ const faqs = [
     c: "SEO & AI search",
     q: "What is a Google Business Profile, and do I need one?",
     a: "It's your free listing on Google Maps and local search. For searches like “interior designers near me”, it is often the first thing people see, so we set it up, optimise it and build a steady flow of reviews.",
+  },
+  {
+    c: "SEO & AI search",
+    q: "How long does it take to show up on Google Maps?",
+    a: "A new Google Business Profile is usually verified within a few days to two weeks. Showing up for searches like “interior designers near me” in your area typically takes one to three months of steady reviews, fresh project photos and weekly posts, and longer in crowded areas.",
   },
   {
     c: "SEO & AI search",
@@ -188,17 +193,17 @@ const faqs = [
   {
     c: "Working together",
     q: "Is there a contract or minimum commitment?",
-    a: "The website is a fixed-price project with scope and price agreed in writing first. Growth Partner has a 3-month minimum, because SEO and ads need time to show results.",
+    a: "The website is a fixed-price project with scope and price agreed in writing first. Growth has a 3-month minimum, because SEO and ads need time to show results, and you can cancel any time after that.",
   },
   {
     c: "Working together",
     q: "What happens after the website goes live?",
-    a: "Website + SEO includes 30 days of post-launch support. After that you can add Care & hosting from ₹5,000 a month for hosting, backups, speed checks and small edits, or move on to a Growth Partner plan.",
+    a: "Launch includes 30 days of post-launch support. After that you can add Care & hosting from ₹5,000 a month for hosting, backups, speed checks and small edits, or upgrade to Growth. Your website carries over, so nothing is rebuilt.",
   },
   {
     c: "Working together",
     q: "How will we communicate and how will I see progress?",
-    a: "Day to day over WhatsApp. Growth Partner clients also get a monthly report covering rankings, PageSpeed, enquiries and cost per lead, followed by a strategy call.",
+    a: "Day to day over WhatsApp. Growth clients also get a monthly report covering rankings, PageSpeed, enquiries and cost per lead, followed by a strategy call.",
   },
 ];
 
@@ -352,7 +357,10 @@ export default function InteriorFaq() {
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{
+          // escape "<" so the JSON can never break out of the script tag
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
       />
 
       {/* Background: notebook rules, margin line and ruler (behind everything) */}

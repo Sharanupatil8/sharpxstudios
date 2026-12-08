@@ -82,6 +82,44 @@ const FAQ = [
   },
 ];
 
+/* ---------- Structured data: the plans as offers, built from PLANS ----------
+   Gives Google and AI search the exact prices as plain data, whatever the
+   count-up animation is showing at the moment a crawler takes its snapshot. */
+
+const pricingSchema = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  name: "SharpXstudios plans for interior designers and architects",
+  url: "https://www.sharpxstudios.com/#pricing",
+  itemListElement: PLANS.map((p) => ({
+    "@type": "Offer",
+    name: p.name,
+    description: `${p.tag}. ${p.features.filter((f) => !f.endsWith(":")).join(", ")}.`,
+    seller: { "@id": "https://www.sharpxstudios.com/#organization" },
+    priceSpecification: [
+      {
+        "@type": "UnitPriceSpecification",
+        price: p.setup,
+        priceCurrency: "INR",
+        valueAddedTaxIncluded: false,
+        name: p.monthly ? "Setup fee" : "One-time price",
+      },
+      ...(p.monthly
+        ? [
+            {
+              "@type": "UnitPriceSpecification",
+              price: p.monthly,
+              priceCurrency: "INR",
+              valueAddedTaxIncluded: false,
+              unitCode: "MON",
+              name: "Monthly fee",
+            },
+          ]
+        : []),
+    ],
+  })),
+};
+
 /* ---------- Background: notebook rules + ruler ticks (same as the journey) ---------- */
 
 const fadeDown =
@@ -151,7 +189,8 @@ export default function InteriorPricing() {
       const setCount = (el, v) => {
         el.textContent = inr(Math.round(v));
       };
-      counts.forEach((el) => setCount(el, 0));
+      // Prices stay at their real values in the page until the count-up
+      // actually starts (see plans.call below), so a crawler never sees ₹0.
 
       const timeline = () =>
         gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
@@ -200,6 +239,7 @@ export default function InteriorPricing() {
 
       /* plan cards, with prices counting up */
       const plans = timeline();
+      plans.call(() => counts.forEach((el) => setCount(el, 0)), null, 0);
       plans.fromTo(
         q(".pr-card"),
         { y: 50, autoAlpha: 0 },
@@ -255,6 +295,12 @@ export default function InteriorPricing() {
       id="pricing"
       className="relative isolate w-full overflow-hidden bg-gradient-to-br from-[#09091F] via-[#17134F] to-[#30218A] px-2 py-20 text-white md:px-4 md:py-28"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(pricingSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Atmosphere: soft glows, notebook rules, margin line and a ruler */}
       <div className="pointer-events-none absolute -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-indigo-500/20 blur-[120px]" />
       <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[450px] w-[450px] rounded-full bg-violet-500/20 blur-[140px]" />
